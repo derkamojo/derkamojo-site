@@ -1,0 +1,48 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: fr
+publish_mode: simple
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "site"
+    label: "Mon site"
+    files:
+      - name: "contenu"
+        label: "Contenu du site"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { name: "sortie_titre", label: "Dernière sortie — titre", widget: "string" }
+          - { name: "sortie_pochette", label: "Dernière sortie — lien de la pochette", widget: "string" }
+          - { name: "sortie_lien", label: "Dernière sortie — lien d'écoute", widget: "string" }
+
+          - { name: "avenir_actif", label: "Afficher le bandeau « Prochainement » ?", widget: "boolean", default: true }
+          - { name: "avenir_titre", label: "Prochainement — titre", widget: "string", required: false }
+          - { name: "avenir_detail", label: "Prochainement — détail (feat. / date)", widget: "string", required: false }
+
+          - name: "clips"
+            label: "Clips (carrousel)"
+            widget: "list"
+            fields:
+              - { name: "titre", label: "Titre affiché", widget: "string" }
+              - { name: "youtube_id", label: "Identifiant YouTube (ce qui suit v=)", widget: "string" }
+
+          - name: "albums"
+            label: "Autres sorties (les 4 pochettes)"
+            widget: "list"
+            fields:
+              - { name: "titre", label: "Titre", widget: "string" }
+              - { name: "pochette", label: "Lien de la pochette", widget: "string" }
+              - { name: "lien", label: "Lien d'écoute", widget: "string" }
+
+          - { name: "email", label: "E-mail de contact", widget: "string" }
+          - { name: "lien_youtube", label: "YouTube", widget: "string" }
+          - { name: "lien_spotify", label: "Spotify", widget: "string" }
+          - { name: "lien_tiktok", label: "TikTok", widget: "string" }
+          - { name: "lien_instagram", label: "Instagram", widget: "string" }
+          - { name: "lien_soundcloud", label: "SoundCloud", widget: "string" }
+          - { name: "lien_applemusic", label: "Apple Music", widget: "string" }
