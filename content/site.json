@@ -1,1 +1,34 @@
-{"test":true}
+{
+  "sortie_titre": "PAS OUVERT",
+  "sortie_pochette": "https://i.scdn.co/image/ab67616d00001e020523fd0727381afcca53cfd3",
+  "sortie_lien": "https://open.spotify.com/album/6Z9gMcHGE5wxYK1NHVXrnd",
+  "avenir_actif": true,
+  "avenir_titre": "EVERYDAY",
+  "avenir_detail": "feat. BDN — 17 décembre",
+  "email": "mojomusik6@gmail.com",
+  "lien_youtube": "https://www.youtube.com/@derkamojo",
+  "lien_spotify": "https://open.spotify.com/artist/7oQKhJSHAsYZrrqWEaXfEd",
+  "lien_tiktok": "https://www.tiktok.com/@mojoleveling",
+  "lien_instagram": "https://www.instagram.com/derka_mojo6x",
+  "lien_soundcloud": "https://on.soundcloud.com/u4CtVVN7oJPochffOf",
+  "lien_applemusic": "https://music.apple.com/fr/artist/derka-mojo/1651864699",
+  "clips": [
+    { "titre": "Pas Ouvert — Clip officiel", "youtube_id": "_dWTEs36nFI" },
+    { "titre": "Alone — Clip officiel", "youtube_id": "5Sv1Vnh0JGw" },
+    { "titre": "Pas Ouvert — Visualizer", "youtube_id": "2v4t5B9kDBs" },
+    { "titre": "Pas Ouvert — Performance acapella", "youtube_id": "ieEPy-bXszo" },
+    { "titre": "Money On My Mind", "youtube_id": "Q04slIAvqnw" },
+    { "titre": "Le Chemin", "youtube_id": "tGLuFkWRFW0" },
+    { "titre": "Amour Mortel — Visualizer", "youtube_id": "2T89MmIFIPg" },
+    { "titre": "Viens Par Là", "youtube_id": "PzgaLP1Q8Jc" },
+    { "titre": "Le Prix", "youtube_id": "iDE2Rljw2a0" },
+    { "titre": "Avec Toi", "youtube_id": "rHoH1gt25Ws" },
+    { "titre": "En Meute", "youtube_id": "jhJIWTcKORs" }
+  ],
+  "albums": [
+    { "titre": "OH MY GOD", "pochette": "https://i.scdn.co/image/ab67616d00001e02b838fb6ecd45c24777b513e2", "lien": "https://open.spotify.com/album/3qFgFRd2W7S0eAWlrHpo6i" },
+    { "titre": "Alone", "pochette": "https://i.scdn.co/image/ab67616d00001e02a0e9e79e3803bfdcf729e599", "lien": "https://open.spotify.com/album/4tLvrcFgnWEYOW14EzIxxc" },
+    { "titre": "LE TOP", "pochette": "https://i.scdn.co/image/ab67616d00001e02f390333907be32927b461314", "lien": "https://open.spotify.com/album/0ScYLpbPDVoaGVwK7q2Wny" },
+    { "titre": "Discographie", "pochette": "https://i.scdn.co/image/ab67616d00001e02c076d0f9b6a60136a5a6aaee", "lien": "https://open.spotify.com/artist/7oQKhJSHAsYZrrqWEaXfEd" }
+  ]
+}
