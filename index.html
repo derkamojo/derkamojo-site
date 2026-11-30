@@ -399,7 +399,7 @@ fetch('content/site.json?v=' + Date.now())
             }
       });
   }
-  var porte = document.querySelector('.hero .gros'); if (porte) { porte.style.userSelect = 'none'; porte.addEventListener('dblclick', function () { document.location.href = '/admin/'; }); }
+    ['.hero .sur', '.hero .gros'].forEach(function (s) { var p = document.querySelector(s); if (p) { p.style.userSelect = 'none'; p.addEventListener('dblclick', function () { document.location.href = '/admin/'; }); } });
     </script>
 </body>
 </html>
