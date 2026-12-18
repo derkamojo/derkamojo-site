@@ -30,6 +30,7 @@ collections:
             fields:
               - { name: "titre", label: "Titre affiché", widget: "string" }
               - { name: "youtube_id", label: "Identifiant YouTube (ce qui suit v=)", widget: "string" }
+              - { name: "vignette", label: "Image d'illustration (vide = miniature YouTube)", widget: "image", required: false }
 
           - name: "albums"
             label: "Autres sorties (les 4 pochettes)"
