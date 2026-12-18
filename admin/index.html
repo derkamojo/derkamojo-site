@@ -8,7 +8,20 @@
 </head>
 <body>
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<!--
+  Version figée volontairement. Avec « ^3.0.0 », le navigateur téléchargeait
+  la dernière 3.x du moment : si une version piégée était publiée, elle
+  s'exécutait ici, dans ta session connectée. Pour mettre à jour un jour,
+  change le numéro ci-dessous, et rien d'autre.
+
+  Renforcement possible : remplace la ligne active par celle-ci, qui refuse
+  le fichier si son contenu a changé d'un seul octet. Teste tout de suite
+  après : si l'administration reste blanche, reviens à la ligne simple.
+  <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
+          integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12"
+          crossorigin="anonymous"></script>
+-->
+<script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
 <script>
 if (window.netlifyIdentity) {
   window.netlifyIdentity.on("init", function (user) {
