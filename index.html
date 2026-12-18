@@ -130,6 +130,7 @@ section{padding:70px 20px;max-width:1080px;margin:0 auto;text-align:center}
 .rangee img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .rangee a:hover img{opacity:1;transform:scale(1.05)}
 @media (max-width:560px){.rangee{grid-template-columns:repeat(2,1fr)}}
+
 /* ===== A VENIR ===== */
 .avenir{border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:52px 20px;text-align:center}
 .avenir .petit{font-size:10px;letter-spacing:.3em;color:var(--or);text-transform:uppercase}
@@ -282,6 +283,11 @@ footer .copy{font-size:10px;color:#4a4a4a;letter-spacing:.12em}
 
 <script>
 function demarrer(D){
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
   var clips = (D.clips||[]).map(function(c){ return { id: c.youtube_id, t: c.titre }; });
 
   var $ = function(id){ return document.getElementById(id); };
@@ -301,7 +307,7 @@ function demarrer(D){
   (D.albums||[]).forEach(function(a){
     var el = document.createElement('a');
     el.href = a.lien || '#'; el.target = '_blank'; el.rel = 'noopener';
-    el.innerHTML = '<img src="' + (a.pochette||'') + '" alt="' + (a.titre||'') + '" loading="lazy">';
+    el.innerHTML = '<img src="' + esc(a.pochette) + '" alt="' + esc(a.titre) + '" loading="lazy">';
     rangee.appendChild(el);
   });
 
@@ -328,10 +334,10 @@ function demarrer(D){
   clips.forEach(function(c,i){
     var d=document.createElement('div');
     d.className='vue'+(i===0?' actif':'');
-    d.innerHTML='<img src="https://i.ytimg.com/vi/'+c.id+'/hqdefault.jpg" alt="'+c.t+'" loading="lazy">'+
-      '<button class="lecture" aria-label="Lire '+c.t+'"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>';
+    d.innerHTML='<img src="https://i.ytimg.com/vi/'+esc(c.id)+'/hqdefault.jpg" alt="'+esc(c.t)+'" loading="lazy">'+
+      '<button class="lecture" aria-label="Lire '+esc(c.t)+'"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>';
     d.querySelector('.lecture').addEventListener('click',function(){
-      d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.id+'?autoplay=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+c.t+'"></iframe>';
+      d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+c.t+'"></iframe>';
     });
     scene.appendChild(d);
 
@@ -350,11 +356,11 @@ function demarrer(D){
     btns[courant].classList.remove('actif');
     var old=clips[courant];
     if(vues[courant].querySelector('iframe')){
-      vues[courant].innerHTML='<img src="https://i.ytimg.com/vi/'+old.id+'/hqdefault.jpg" alt="'+old.t+'">'+
+      vues[courant].innerHTML='<img src="https://i.ytimg.com/vi/'+esc(old.id)+'/hqdefault.jpg" alt="'+esc(old.t)+'">'+
         '<button class="lecture" aria-label="Lire"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>';
       (function(v,c){
         v.querySelector('.lecture').addEventListener('click',function(){
-          v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+c.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+          v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         });
       })(vues[courant],old);
     }
@@ -390,16 +396,22 @@ fetch('content/site.json?v=' + Date.now())
   .then(demarrer)
   .catch(function(e){ console.error('Contenu introuvable', e); });
 </script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script>
-  if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", function (user) {
-            if (!user) {
-                    window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
-            }
-      });
-  }
-    ['.hero .sur', '.hero .gros'].forEach(function (s) { var p = document.querySelector(s); if (p) { p.style.userSelect = 'none'; p.addEventListener('dblclick', function () { document.location.href = '/admin/'; }); } });
-    </script>
+/* Le widget Netlify Identity n'est chargé que si l'adresse porte un jeton :
+   invitation, récupération de mot de passe, confirmation d'e-mail.
+   Un visiteur ordinaire ne charge aucun script d'authentification.
+   L'accès à l'administration se fait en allant sur /admin/ directement. */
+(function () {
+  if (!/(invite_token|recovery_token|confirmation_token|email_change_token)=/.test(window.location.hash || '')) return;
+  var s = document.createElement('script');
+  s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+  s.onload = function () {
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+    }
+  };
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>

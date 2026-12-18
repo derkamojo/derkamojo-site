@@ -1,0 +1,25 @@
+# En-têtes de sécurité — Netlify les applique à chaque réponse.
+# Ce fichier doit rester à la racine publiée, à côté de index.html.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+
+# Politique de contenu, en mode observation seulement : elle ne bloque rien,
+# elle signale dans la console du navigateur ce qu'elle bloquerait.
+# Quand tu auras vérifié que la console ne signale rien, remplace
+# « Content-Security-Policy-Report-Only » par « Content-Security-Policy »
+# pour qu'elle bloque réellement. Ne l'applique pas à /admin/ :
+# l'interface d'administration a besoin de bien plus de permissions.
+/
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://*.spotifycdn.com; frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'self' https://identity.netlify.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+
+/index.html
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://identity.netlify.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://*.spotifycdn.com; frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'self' https://identity.netlify.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'
