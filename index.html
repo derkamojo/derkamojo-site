@@ -288,7 +288,9 @@ function demarrer(D){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  var clips = (D.clips||[]).map(function(c){ return { id: c.youtube_id, t: c.titre }; });
+  var clips = (D.clips||[]).map(function(c){ return { id: c.youtube_id, t: c.titre, v: c.vignette }; });
+  // vignette personnalisee si fournie, sinon la miniature YouTube par defaut
+  function vignette(c){ return c.v ? esc(c.v) : 'https://i.ytimg.com/vi/' + esc(c.id) + '/hqdefault.jpg'; }
 
   var $ = function(id){ return document.getElementById(id); };
   $('s-pochette').src = D.sortie_pochette || '';
@@ -334,7 +336,7 @@ function demarrer(D){
   clips.forEach(function(c,i){
     var d=document.createElement('div');
     d.className='vue'+(i===0?' actif':'');
-    d.innerHTML='<img src="https://i.ytimg.com/vi/'+esc(c.id)+'/hqdefault.jpg" alt="'+esc(c.t)+'" loading="lazy">'+
+    d.innerHTML='<img src="'+vignette(c)+'" alt="'+esc(c.t)+'" loading="lazy">'+
       '<button class="lecture" aria-label="Lire '+esc(c.t)+'"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>';
     d.querySelector('.lecture').addEventListener('click',function(){
       d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+c.t+'"></iframe>';
@@ -356,7 +358,7 @@ function demarrer(D){
     btns[courant].classList.remove('actif');
     var old=clips[courant];
     if(vues[courant].querySelector('iframe')){
-      vues[courant].innerHTML='<img src="https://i.ytimg.com/vi/'+esc(old.id)+'/hqdefault.jpg" alt="'+esc(old.t)+'">'+
+      vues[courant].innerHTML='<img src="'+vignette(old)+'" alt="'+esc(old.t)+'">'+
         '<button class="lecture" aria-label="Lire"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></button>';
       (function(v,c){
         v.querySelector('.lecture').addEventListener('click',function(){
